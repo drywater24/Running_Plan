@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17324d">
+<title>Half Marathon Training Plan</title>
+<style>
+:root{color-scheme:light;--ink:#172536;--muted:#5b6877;--line:#d9e1e8;--paper:#fff;--bg:#f2f5f8;--blue:#17324d;--pale:#eaf1f7;--green:#e8f4ed;--amber:#fff4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--blue);color:white;padding:24px 18px 20px}header h1{font-size:1.45rem;margin:0 0 5px}header p{margin:0;color:#dce7f0}.wrap{max-width:900px;margin:auto;padding:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px #1725360a}
+.current{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}.weektitle{font-size:1.25rem;font-weight:750;margin:2px 0}.subtle{color:var(--muted);font-size:.92rem}.controls{display:flex;gap:8px;align-items:center}.btn,select{border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:9px 12px;font:inherit}.btn{cursor:pointer}.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #80b8e8;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.day{border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.dayhead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}.dayname{font-weight:750}.tag{font-size:.72rem;border-radius:20px;padding:3px 8px;background:var(--pale);white-space:nowrap}.workout{font-weight:650;margin:4px 0}.detail{font-size:.88rem;color:var(--muted)}.done{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:.86rem}.done input{width:18px;height:18px;accent-color:#246b45}.completed{background:var(--green);border-color:#b8d8c4}.rest{background:#fafbfd}.pacegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pace{background:#f7f9fb;border-radius:10px;padding:11px}.pace strong{display:block}.notice{border-left:4px solid #d59a26;background:var(--amber);padding:12px 14px;border-radius:8px}.notice p{margin:5px 0}.small{font-size:.86rem;color:var(--muted)}.footer{font-size:.8rem;color:var(--muted);padding:4px 2px 24px}a{color:inherit}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:22px}.day{min-height:150px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.pacegrid{grid-template-columns:1fr}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><h1>Half Marathon Training</h1><p>Race day: Saturday, April 24, 2027 · 13.1 miles</p></div></header>
+<main class="wrap">
+<section class="card current" aria-live="polite">
+ <div><div class="eyebrow" id="currentLabel">Current training week</div><div class="weektitle" id="weekTitle">Loading schedule…</div><div class="subtle" id="weekSubtitle"></div></div>
+ <div class="controls"><button class="btn" id="prev" aria-label="Previous week">←</button><select id="weekSelect" aria-label="Choose training week"></select><button class="btn" id="next" aria-label="Next week">→</button></div>
+</section>
+<section class="card"><div class="eyebrow">This week's schedule</div><div class="grid" id="days"></div><p class="small" id="weekNote" style="margin:12px 2px 0"></p></section>
+<section class="card"><div class="eyebrow">Pace guide</div><div class="pacegrid">
+ <div class="pace"><strong>Return-to-run jog</strong>12:30–14:30 min/mi</div>
+ <div class="pace"><strong>Walking</strong>18:00–23:00 min/mi</div>
+ <div class="pace"><strong>Easy running</strong>About 11:15–13:45 min/mi</div>
+ <div class="pace"><strong>Long-run effort</strong>About 11:45–14:30 min/mi</div>
+ </div><p class="small">Use effort over pace: easy and long runs should feel like 3–4/10 effort, with full-sentence conversation. These are guides, not targets to force.</p></section>
+<section class="card"><div class="eyebrow">Strength and recovery</div><p>On a strength day, do a comfortable session: bodyweight squats 2×8–10, reverse lunges 2×6–8 each leg, glute bridges 2×10–12, bird dogs 2×8 each side, and side planks 2×15–25 seconds each side. Start with one set if these are new to you.</p><p class="small">With your previous Achilles symptoms, avoid adding calf-loading exercises without appropriate guidance from a clinician or physical therapist.</p></section>
+<section class="card notice"><strong>Achilles safety comes first</strong><p>Only progress after the current level has been comfortable during the workout, later that day, and the following morning. Keep at least 48 hours between runs during the return-to-run phase and choose flat, predictable routes.</p><p>If pain returns, changes your stride, or is worse the next morning, stop running and return to the last symptom-free level. Arrange a medical or physical-therapy assessment if symptoms persist or recur. A pop, marked swelling or bruising, severe pain, or inability to push off or bear weight needs urgent assessment.</p><p class="small">This schedule is a training guide, not medical clearance. Given the earlier one-sided Achilles pain with walking, getting assessed before building mileage is sensible.</p></section>
+<div class="footer">Workout checkmarks are saved only in this browser on this device. They are not synced or backed up. Clearing browser data may erase them. This page contains no account login or cloud storage.</div>
+</main>
+<script>
+const weeks = [
+{start:'2026-12-07',end:'2026-12-13',label:'Return to run',a:'90 sec jog / 1 min walk ×8',b:'Walk 20–30 min',long:'Walk 30–40 min',note:'One interval session this week. Keep all other activity easy; do not progress unless the following-morning response is unchanged.'},
+{start:'2026-12-14',end:'2026-12-20',label:'Repeat and confirm',a:'90 sec jog / 1 min walk ×8',b:'Repeat 90 sec / 1 min ×8',long:'Walk 35–45 min',note:'Repeat the same interval dose twice only if the first session and next morning are symptom-free.'},
+{start:'2026-12-21',end:'2026-12-27',label:'Gentle interval build',a:'2 min jog / 1 min walk ×6',b:'Repeat 2 min / 1 min ×6',long:'Easy walk 35–45 min',note:'Progress only after the previous interval level has been symptom-free during, after, and the next morning.'},
+{start:'2026-12-28',end:'2027-01-03',label:'Hold / cutback',a:'Repeat last successful interval',b:'Easy walk 20–30 min',long:'Easy walk 30–40 min',note:'A consolidation week. Do not increase the jogging dose just because the calendar says to.'},
+{start:'2027-01-04',end:'2027-01-10',label:'Build intervals',a:'3 min jog / 1 min walk ×6',b:'Repeat 3 min / 1 min ×6',long:'Easy walk 40–45 min',note:'Only if the previous week was fully symptom-free. Otherwise repeat the last successful week.'},
+{start:'2027-01-11',end:'2027-01-17',label:'Build intervals',a:'4 min jog / 1 min walk ×5',b:'Repeat 4 min / 1 min ×5',long:'Easy walk 40–50 min',note:'Keep the jogging conversational and the route flat.'},
+{start:'2027-01-18',end:'2027-01-24',label:'Easy continuous effort',a:'20–25 min easy run/walk',b:'30 min easy run/walk',long:'40–45 min easy run/walk',note:'Run/walk is fine. Do not force continuous running.'},
+{start:'2027-01-25',end:'2027-01-31',label:'Cutback',a:'20 min easy run/walk',b:'25 min easy run/walk',long:'35–40 min easy run/walk',note:'Keep this week deliberately lighter.'},
+{start:'2027-02-01',end:'2027-02-07',label:'Build easy time',a:'25 min easy',b:'20 min easy',long:'35–40 min easy',note:'Easy effort, full-sentence conversation. Use run/walk as needed.'},
+{start:'2027-02-08',end:'2027-02-14',label:'Build easy time',a:'30 min easy',b:'20–25 min easy',long:'45 min easy',note:'Increase only if Achilles response remains stable.'},
+{start:'2027-02-15',end:'2027-02-21',label:'Build endurance',a:'30–35 min easy',b:'25 min easy',long:'50–55 min easy',note:'Keep the long session easy; no speedwork or hills required.'},
+{start:'2027-02-22',end:'2027-02-28',label:'Cutback',a:'25 min easy',b:'20 min easy',long:'40 min easy',note:'Recovery week. If symptoms are not settled, reduce further and seek clinical advice.'},
+{start:'2027-03-01',end:'2027-03-07',label:'Build endurance',a:'35 min easy',b:'25 min easy',long:'60 min easy',note:'Keep all running relaxed.'},
+{start:'2027-03-08',end:'2027-03-14',label:'Build endurance',a:'35–40 min easy',b:'25–30 min easy',long:'70 min easy',note:'Fuel and hydrate as needed; practice only familiar foods.'},
+{start:'2027-03-15',end:'2027-03-21',label:'Build endurance',a:'40 min easy',b:'30 min easy',long:'80 min easy',note:'Do not chase pace. If this is too large a step, repeat the prior week.'},
+{start:'2027-03-22',end:'2027-03-28',label:'Cutback',a:'30 min easy',b:'25 min easy',long:'60 min easy',note:'A lighter week before the final longer sessions.'},
+{start:'2027-03-29',end:'2027-04-04',label:'Peak endurance',a:'40 min easy',b:'30 min easy',long:'85–90 min easy',note:'This is the peak planned long session, not a test. Keep it comfortable.'},
+{start:'2027-04-05',end:'2027-04-11',label:'Taper',a:'30 min easy',b:'20–25 min easy',long:'60 min easy',note:'Reduce fatigue; do not try to make up missed training.'},
+{start:'2027-04-12',end:'2027-04-18',label:'Taper',a:'25 min easy',b:'20 min easy',long:'35–40 min easy',note:'Freshness matters more than adding fitness now.'},
+{start:'2027-04-19',end:'2027-04-24',label:'Race week',a:'20 min very easy early in week',b:'Rest or 15 min easy early in week',long:'RACE: Sat Apr 24 · 13.1 mi',note:'Attempt the race only if you have built up appropriately and are symptom-free. Consider a run/walk strategy; do not race through Achilles pain.'}
+];
+const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+let selected=0;
+const $=id=>document.getElementById(id);
+function dateOnly(s){return new Date(s+'T12:00:00');}
+function fmt(s){return dateOnly(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});}
+function currentWeek(){const now=new Date();now.setHours(12,0,0,0);let found=weeks.findIndex(w=>now>=dateOnly(w.start)&&now<=dateOnly(w.end));if(found>=0)return found;if(now<dateOnly(weeks[0].start))return 0;return weeks.length-1;}
+function makeDays(w,i){
+ const entries=[
+  ['Rest / mobility','Rest day','Recovery'],
+  [w.a,'Run / run-walk','Run'],
+  ['Strength (optional)','20–30 min, comfortable effort','Strength'],
+  [w.b,'Run / run-walk','Run'],
+  ['Rest or gentle walk','15–25 min easy walk if comfortable','Recovery'],
+  [w.long,'Long easy session','Long / race'],
+  ['Rest or easy walk','20–30 min relaxed walk; skip if tired','Recovery']
+ ];
+ if(i===0){entries[3]=['Easy walk 20–30 min','No second run this week','Walk'];entries[5]=['Easy walk 30–40 min','Comfortable, flat route','Walk'];}
+ if(i===19){entries[1]=['Rest or 15–20 min very easy','Early in the week only','Taper'];entries[3]=['Rest or 10–15 min shakeout','Only if feeling good','Taper'];entries[5]=['RACE DAY · 13.1 miles','Saturday, April 24, 2027','Race'];entries[6]=['Rest / recovery','Gentle movement only','Recovery'];}
+ return entries;
+}
+function render(){const w=weeks[selected];$('weekTitle').textContent=`Week ${selected+1} of ${weeks.length}: ${w.label}`;$('weekSubtitle').textContent=`${fmt(w.start)} – ${fmt(w.end)} · ${selected===currentWeek()?'Current calendar week':'Schedule preview'}`;$('currentLabel').textContent=selected===currentWeek()?'Current training week':'Selected training week';$('weekNote').textContent=w.note;
+ $('weekSelect').value=String(selected);$('prev').disabled=selected===0;$('next').disabled=selected===weeks.length-1;
+ const entries=makeDays(w,selected);$('days').innerHTML='';entries.forEach((e,d)=>{const key=`hm-${w.start}-${d}`;const done=localStorage.getItem(key)==='1';const el=document.createElement('article');el.className='day'+(done?' completed':'')+((e[2]==='Recovery'||e[2]==='Strength')?' rest':'');el.innerHTML=`<div class="dayhead"><span class="dayname">${dayNames[d]}</span><span class="tag">${e[2]}</span></div><div class="workout"></div><div class="detail"></div><label class="done"><input type="checkbox" ${done?'checked':''}> Mark complete</label>`;el.querySelector('.workout').textContent=e[0];el.querySelector('.detail').textContent=e[1];el.querySelector('input').addEventListener('change',ev=>{if(ev.target.checked)localStorage.setItem(key,'1');else localStorage.removeItem(key);el.classList.toggle('completed',ev.target.checked);});$('days').appendChild(el);});
+}
+weeks.forEach((w,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`Week ${i+1} · ${fmt(w.start)}`;$('weekSelect').appendChild(o);});
+selected=currentWeek();$('weekSelect').addEventListener('change',e=>{selected=Number(e.target.value);render();});$('prev').addEventListener('click',()=>{selected=Math.max(0,selected-1);render();});$('next').addEventListener('click',()=>{selected=Math.min(weeks.length-1,selected+1);render();});render();
+</script>
+</body>
+</html>
